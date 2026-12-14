@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import "./App.css";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8080";
 
 function TicketCard(props) {
   const [resolutionNotes, setResolutionNotes] = useState("");
@@ -121,7 +122,7 @@ function App() {
       }
 
       try {
-        const response = await fetch("http://localhost:8080/api/auth/me", {
+        const response = await fetch(`${API_URL}/api/auth/me`, {
           method: "GET",
           headers: {
             Authorization: `Bearer ${savedToken}`,
@@ -163,7 +164,7 @@ function App() {
   const [assigningTicketId, setAssigningTicketId] = useState(null);
   async function getSummaryTickets(authToken = token) {
     try {
-      const response = await fetch("http://localhost:8080/api/tickets", {
+      const response = await fetch(`${API_URL}/api/tickets`, {
         method: "GET",
         headers: {
           Authorization: `Bearer ${authToken}`,
@@ -224,7 +225,7 @@ function App() {
       }
 
       const response = await fetch(
-        `http://localhost:8080/api/tickets/page?${params.toString()}`,
+        `${API_URL}/api/tickets/page?${params.toString()}`,
         {
           method: "GET",
           headers: {
@@ -263,7 +264,7 @@ function App() {
 
   async function getAgents(authToken = token) {
     try {
-      const response = await fetch("http://localhost:8080/api/agents", {
+      const response = await fetch(`${API_URL}/api/agents`, {
         method: "GET",
         headers: {
           Authorization: `Bearer ${authToken}`,
@@ -297,7 +298,7 @@ function App() {
 
     try {
       const response = await fetch(
-        `http://localhost:8080/api/tickets/${ticketId}/assign/${agentId}`,
+        `${API_URL}/api/tickets/${ticketId}/assign/${agentId}`,
         {
           method: "PUT",
           headers: {
@@ -343,7 +344,7 @@ function App() {
     setIsLoggingIn(true);
 
     try {
-      const response = await fetch("http://localhost:8080/api/auth/login", {
+      const response = await fetch(`${API_URL}/api/auth/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -390,7 +391,7 @@ function App() {
 
     try {
       const response = await fetch(
-        `http://localhost:8080/api/tickets/${ticketId}/resolution`,
+        `${API_URL}/api/tickets/${ticketId}/resolution`,
         {
           method: "PATCH",
           headers: {
@@ -505,8 +506,8 @@ function App() {
       const isEditing = editingTicket !== null;
 
       const url = isEditing
-        ? `http://localhost:8080/api/tickets/${editingTicket.id}`
-        : "http://localhost:8080/api/tickets";
+        ? `${API_URL}/api/tickets/${editingTicket.id}`
+        : `${API_URL}/api/tickets`;
 
       const response = await fetch(url, {
         method: isEditing ? "PUT" : "POST",
@@ -596,7 +597,7 @@ function App() {
 
     try {
       const response = await fetch(
-        `http://localhost:8080/api/tickets/${ticketId}/status`,
+        `${API_URL}/api/tickets/${ticketId}/status`,
         {
           method: "PATCH",
           headers: {
@@ -658,7 +659,7 @@ function App() {
 
     try {
       const response = await fetch(
-        `http://localhost:8080/api/tickets/${ticketId}`,
+        `${API_URL}/api/tickets/${ticketId}`,
         {
           method: "DELETE",
           headers: {
